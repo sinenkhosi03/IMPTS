@@ -1,0 +1,72 @@
+/*
+ * Category colours, driven by CSS variables so users can choose their own in
+ * Settings → Appearance. AppDataContext sets --cat-<category> on <html> from the
+ * account's settings; the values below are the defaults.
+ *
+ * Imported after every page stylesheet (see main.tsx), so these rules replace
+ * the hard-coded colours the pages used to have.
+ */
+
+:root {
+  --cat-academic: #648cff;
+  --cat-family: #ef8b57;
+  --cat-health: #2cc5a4;
+  --cat-leisure: #9a72f5;
+}
+
+.academic { --cat: var(--cat-academic); }
+.family { --cat: var(--cat-family); }
+.health { --cat: var(--cat-health); }
+.leisure { --cat: var(--cat-leisure); }
+
+/* Tasks page */
+.category-tab.academic.active,
+.category-tab.family.active,
+.category-tab.health.active,
+.category-tab.leisure.active {
+  color: var(--cat);
+  border-color: var(--cat);
+}
+
+.task-category.academic,
+.task-category.family,
+.task-category.health,
+.task-category.leisure,
+.category-pill.academic,
+.category-pill.family,
+.category-pill.health,
+.category-pill.leisure,
+.focus-category.academic,
+.focus-category.family,
+.focus-category.health,
+.focus-category.leisure {
+  background: color-mix(in srgb, var(--cat) 14%, transparent);
+  color: var(--cat);
+}
+
+/* Dots and bars */
+.schedule-dot.academic,
+.schedule-dot.family,
+.schedule-dot.health,
+.schedule-dot.leisure,
+.legend-dot.academic,
+.legend-dot.family,
+.legend-dot.health,
+.legend-dot.leisure {
+  background: var(--cat);
+}
+
+.timeline-dot.academic,
+.timeline-dot.family,
+.timeline-dot.health,
+.timeline-dot.leisure {
+  background: var(--cat);
+  color: var(--cat);
+}
+
+.schedule-event.academic,
+.schedule-event.family,
+.schedule-event.health,
+.schedule-event.leisure {
+  border-color: var(--cat);
+}
